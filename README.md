@@ -39,7 +39,52 @@
 ### Step 12: 
   Stop
 # Program:
+#include <stdio.h>
+
+/* Call by Value */
+void swapByValue(int a, int b)
+{
+    int temp;
+
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf("Inside swapByValue(): a = %d, b = %d\n", a, b);
+}
+
+/* Call by Reference */
+void swapByReference(int *a, int *b)
+{
+    int temp;
+
+    temp = *a;
+    *a = *b;
+    *b = temp;
+
+    printf("Inside swapByReference(): a = %d, b = %d\n", *a, *b);
+}
+
+int main()
+{
+    int x, y;
+
+    printf("Enter two integers: ");
+    scanf("%d %d", &x, &y);
+
+    printf("\nBefore swapByValue(): x = %d, y = %d\n", x, y);
+    swapByValue(x, y);
+    printf("After swapByValue(): x = %d, y = %d\n", x, y);
+
+    printf("\nBefore swapByReference(): x = %d, y = %d\n", x, y);
+    swapByReference(&x, &y);
+    printf("After swapByReference(): x = %d, y = %d\n", x, y);
+
+    return 0;
+}
 # Output:
+<img width="1086" height="792" alt="image" src="https://github.com/user-attachments/assets/caddb8a4-e44a-423e-ac81-0a68f0ccf4ce" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -78,6 +123,8 @@
   Stop
 # Program:
 # Output:
+<img width="945" height="757" alt="image" src="https://github.com/user-attachments/assets/39b969cb-249a-4196-8dd4-7dac93b45f02" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +166,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+#include <stdio.h>
+
+void printSequence(int current, int upper)
+{
+    if (current > upper)
+        return;
+
+    printf("%d ", current);
+    printSequence(current + 2, upper);
+}
+
+int main()
+{
+    int lower, upper;
+    char choice;
+
+    scanf("%d %d", &lower, &upper);
+    scanf(" %c", &choice);
+
+    if (choice == 'E' || choice == 'e')
+    {
+        if (lower % 2 != 0)
+            lower++;
+
+        printSequence(lower, upper);
+    }
+    else if (choice == 'O' || choice == 'o')
+    {
+        if (lower % 2 == 0)
+            lower++;
+
+        printSequence(lower, upper);
+    }
+
+    return 0;
+}
 # Output:
+<img width="1012" height="762" alt="image" src="https://github.com/user-attachments/assets/02888f91-6aae-4ce3-b75b-0c9f1959f442" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +246,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n, i, sum = 0;
+    int *arr;
+
+    scanf("%d", &n);
+
+    arr = (int *)calloc(n, sizeof(int));
+
+    if (arr == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+        sum += arr[i];
+    }
+
+    printf("%d", sum);
+
+    free(arr);
+
+    return 0;
+}
 # Output:
+<img width="876" height="757" alt="image" src="https://github.com/user-attachments/assets/c060f635-b6b6-4b3e-bc37-6e908176b951" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +314,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+void displayArray(int arr[], int n)
+{
+    int i;
+    for(i = 0; i < n; i++)
+    {
+        printf("%d ", arr[i]);
+    }
+}
+
+int main()
+{
+    int n, i;
+
+    scanf("%d", &n);
+
+    int arr[n];
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    displayArray(arr, n);
+
+    return 0;
+}
 # Output:
+<img width="882" height="720" alt="image" src="https://github.com/user-attachments/assets/802548c2-886f-45a4-97d6-280ceb178e02" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
